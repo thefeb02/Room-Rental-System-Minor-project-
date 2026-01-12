@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Registration & Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .output {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <h1>Debug Registration & Login System</h1>
+    
+    <div class="section">
+        <h2>Current LocalStorage Data</h2>
+        <button onclick="showStorage()">Show Storage</button>
+        <button onclick="clearStorage()">Clear Storage</button>
+        <div id="storage-output" class="output">Click "Show Storage" to see data</div>
+    </div>
+
+    <div class="section">
+        <h2>Test Registration</h2>
+        <input type="text" id="test-fullname" placeholder="Full Name">
+        <input type="email" id="test-email" placeholder="Email">
+        <input type="text" id="test-username" placeholder="Username">
+        <input type="password" id="test-password" placeholder="Password">
+        <input type="password" id="test-confirm" placeholder="Confirm Password">
+        <button onclick="testRegister()">Test Register</button>
+        <div id="register-output" class="output"></div>
+    </div>
+
+    <div class="section">
+        <h2>Test Login</h2>
+        <input type="text" id="test-login-username" placeholder="Username">
+        <input type="password" id="test-login-password" placeholder="Password">
+        <button onclick="testLogin()">Test Login</button>
+        <div id="login-output" class="output"></div>
+    </div>
+
+    <div class="section">
+        <h2>Console Logs</h2>
+        <div id="console-output" class="output">Open browser console (F12) to see detailed logs</div>
+    </div>
+
+    <script>
+        function log(message) {
+            console.log(message);
+            const output = document.getElementById('console-output');
+            output.textContent += '\n' + new Date().toLocaleTimeString() + ': ' + message;
+        }
+
+        function showStorage() {
+            const output = document.getElementById('storage-output');
+            const user = localStorage.getItem('user');
+            const loggedIn = localStorage.getItem('loggedInUser');
+            
+            output.textContent = 'User Data:\n' + (user || 'No user registered') + 
+                               '\n\nLogged In User:\n' + (loggedIn || 'No one logged in');
+            log('Storage viewed');
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('loggedInUser');
+            document.getElementById('storage-output').textContent = 'Storage cleared!';
+            log('Storage cleared');
+        }
+
+        function testRegister() {
+            const fullname = document.getElementById('test-fullname').value.trim();
+            const email = document.getElementById('test-email').value.trim();
+            const username = document.getElementById('test-username').value.trim();
+            const password = document.getElementById('test-password').value;
+            const confirm = document.getElementById('test-confirm').value;
+            
+            const output = document.getElementById('register-output');
+            
+            log('Register test started');
+            log('Fullname: ' + fullname);
+            log('Email: ' + email);
+            log('Username: ' + username);
+            
+            if (!fullname || !email || !username || !password || !confirm) {
+                output.textContent = 'ERROR: All fields are required';
+                log('Registration failed: Missing fields');
+                return;
+            }
+            
+            if (password !== confirm) {
+                output.textContent = 'ERROR: Passwords do not match';
+                log('Registration failed: Password mismatch');
+                return;
+            }
+            
+            const userData = {
+                fullname: fullname,
+                email: email,
+                username: username,
+                password: password
+            };
+            
+            localStorage.setItem('user', JSON.stringify(userData));
+            output.textContent = 'SUCCESS: User registered!\n' + JSON.stringify(userData, null, 2);
+            log('User registered successfully');
+            
+            // Clear form
+            document.getElementById('test-fullname').value = '';
+            document.getElementById('test-email').value = '';
+            document.getElementById('test-username').value = '';
+            document.getElementById('test-password').value = '';
+            document.getElementById('test-confirm').value = '';
+        }
+
+        function testLogin() {
+            const username = document.getElementById('test-login-username').value.trim();
+            const password = document.getElementById('test-login-password').value;
+            
+            const output = document.getElementById('login-output');
+            
+            log('Login test started');
+            log('Username: ' + username);
+            
+            if (!username || !password) {
+                output.textContent = 'ERROR: Username and password required';
+                log('Login failed: Missing fields');
+                return;
+            }
+            
+            const storedUser = localStorage.getItem('user');
+            
+            if (!storedUser) {
+                output.textContent = 'ERROR: No user registered. Please register first.';
+                log('Login failed: No user in storage');
+                return;
+            }
+            
+            const user = JSON.parse(storedUser);
+            log('Stored username: ' + user.username);
+            log('Provided username: ' + username);
+            log('Passwords match: ' + (password === user.password));
+            
+            if (username === user.username && password === user.password) {
+                output.textContent = 'SUCCESS: Login successful!\nWelcome ' + user.fullname;
+                log('Login successful');
+                
+                localStorage.setItem('loggedInUser', JSON.stringify({
+                    fullname: user.fullname,
+                    username: user.username,
+                    email: user.email,
+                    loginTime: new Date().toISOString()
+                }));
+            } else {
+                output.textContent = 'ERROR: Invalid username or password\n\n' +
+                                   'Expected username: ' + user.username + '\n' +
+                                   'Provided username: ' + username + '\n' +
+                                   'Passwords match: ' + (password === user.password);
+                log('Login failed: Invalid credentials');
+            }
+        }
+        
+        // Auto-show storage on load
+        showStorage();
+    </script>
+</body>
+</html>

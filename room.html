@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Rooms | Mero Kotha</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo-section">
+        <img src="merokotha.png" alt="Mero Kotha Logo" class="logo">
+        <h1>Mero Kotha</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="room.html" class="active">Rooms</a>
+        <a href="login.html">Login</a>
+    
+    </nav>
+</header>
+
+<!-- Search Section -->
+<section class="search-section">
+    <h2>Find Your Perfect Room in Butwal</h2>
+    <div class="search-container">
+        <div class="search-item">
+            <label>Location</label>
+            <input type="text" id="searchLocation" placeholder="Enter location" value="Butwal">
+        </div>
+        <div class="search-item">
+            <label>Price Range</label>
+            <select id="searchPrice">
+                <option value="">All Prices</option>
+                <option value="5000-8000">Rs. 5,000 - 8,000</option>
+                <option value="8000-10000">Rs. 8,000 - 10,000</option>
+                <option value="10000-15000">Rs. 10,000 - 15,000</option>
+                <option value="15000">Rs. 15,000+</option>
+            </select>
+        </div>
+        <div class="search-item">
+            <label>Room Type</label>
+            <select id="searchType">
+                <option value="">All Types</option>
+                <option value="Single">Single Room</option>
+                <option value="Double">Double Room</option>
+                <option value="Studio">Studio Apartment</option>
+                <option value="Deluxe">Deluxe Room</option>
+                <option value="Family">Family Room</option>
+            </select>
+        </div>
+        <button onclick="searchRooms()" class="search-btn"><i class="fas fa-search"></i> Search</button>
+    </div>
+</section>
+
+<!-- Coming Soon Notice -->
+<div class="notice-banner">
+    <p><i class="fas fa-info-circle"></i> More rooms coming soon in other locations</p>
+</div>
+
+<!-- Rooms Listing -->
+<section class="rooms rooms-page">
+    <h2>Available Rooms in Butwal</h2>
+    <div class="rooms-container" id="roomsContainer">
+        <div class="room-card" style="content-visibility: auto;">
+            <div class="room-image"><i class="fas fa-home"></i></div>
+            <h3>Single Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Siddharthanagar</p>
+            <p class="price">Rs. 5,000 <span>/ month</span></p>
+            <p class="description">Comfortable single room with basic amenities and shared bathroom</p>
+            <p class="amenities"><i class="fas fa-wifi"></i> WiFi <i class="fas fa-water"></i> Water</p>
+            <button class="view-btn" onclick="viewDetails(1)">View Details</button>
+        </div>
+        <div class="room-card" style="content-visibility: auto;">
+            <div class="room-image"><i class="fas fa-door-open"></i></div>
+            <h3>Double Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Main Bazaar</p>
+            <p class="price">Rs. 8,000 <span>/ month</span></p>
+            <p class="description">Spacious double room with modern furnishings and private bathroom</p>
+            <p class="amenities"><i class="fas fa-wifi"></i> WiFi <i class="fas fa-bath"></i> Attached Bathroom</p>
+            <button class="view-btn" onclick="viewDetails(2)">View Details</button>
+        </div>
+        <div class="room-card" style="content-visibility: auto;">
+            <div class="room-image"><i class="fas fa-bed"></i></div>
+            <h3>Studio Apartment</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Nepalgunj Road</p>
+            <p class="price">Rs. 10,000 <span>/ month</span></p>
+            <p class="description">Modern studio with kitchenette, perfect for professionals</p>
+            <p class="amenities"><i class="fas fa-wifi"></i> WiFi <i class="fas fa-utensils"></i> Kitchenette</p>
+            <button class="view-btn" onclick="viewDetails(3)">View Details</button>
+        </div>
+        <div class="room-card" style="content-visibility: auto;">
+            <div class="room-image"><i class="fas fa-door-open"></i></div>
+            <h3>Deluxe Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Devinagar</p>
+            <p class="price">Rs. 12,000 <span>/ month</span></p>
+            <p class="description">Premium room with attached bathroom, dedicated study/work desk, and modern amenities for students and working professionals</p>
+            <p class="amenities"><i class="fas fa-wifi"></i> High-Speed WiFi <i class="fas fa-book"></i> Study Desk</p>
+            <button class="view-btn" onclick="viewDetails(4)">View Details</button>
+        </div>
+        <div class="room-card" style="content-visibility: auto;">
+            <div class="room-image"><i class="fas fa-home"></i></div>
+            <h3>Family Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Chhinnmasta Road</p>
+            <p class="price">Rs. 15,000 <span>/ month</span></p>
+            <p class="description">Spacious family room perfect for small families with all amenities</p>
+            <p class="amenities"><i class="fas fa-wifi"></i> WiFi <i class="fas fa-fan"></i> AC</p>
+            <button class="view-btn" onclick="viewDetails(5)">View Details</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Mero Kotha</h4>
+            <p>Your trusted partner in finding the perfect room across Nepal</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="room.html">Browse Rooms</a></li>
+                <li><a href="index.html">How It Works</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: info@merokotha.com</p>
+            <p>Phone: +977-1-4123456</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Mero Kotha. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function searchRooms() {
+        const location = document.getElementById('searchLocation').value.toLowerCase();
+        const priceRange = document.getElementById('searchPrice').value;
+        const type = document.getElementById('searchType').value;
+        
+        const rooms = document.querySelectorAll('.room-card');
+        rooms.forEach(room => {
+            let show = true;
+            const roomType = room.querySelector('h3').textContent;
+            
+            if (type && !roomType.includes(type)) {
+                show = false;
+            }
+            
+            room.style.display = show ? 'flex' : 'none';
+        });
+        
+        alert('Rooms filtered! Showing ' + Array.from(rooms).filter(r => r.style.display !== 'none').length + ' results');
+    }
+    
+    function viewDetails(roomId) {
+        alert('Room ' + roomId + ' details - Booking functionality coming soon!');
+    }
+</script>
+</body>
+</html>

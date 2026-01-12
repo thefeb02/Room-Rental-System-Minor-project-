@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mero Kotha - Premium Room Rental Service in Nepal</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style">
+    
+    <!-- Prefetch room page for faster navigation -->
+    <link rel="prefetch" href="room.html">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo-section">
+        <img src="merokotha.png" alt="Mero Kotha Logo" class="logo">
+        <h1>Mero Kotha</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="room.html">Rooms</a>
+        <a href="login.html">Login</a>
+    
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h2>Find Your Perfect Room</h2>
+            <p>Discover affordable, verified, and safe accommodation across Nepal</p>
+            <button class="cta-button" onclick="window.location.href='room.html'"><i class="fas fa-search"></i> Explore Rooms</button>
+        </div>
+        <div class="hero-graphic">
+            <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Building -->
+                <rect x="100" y="80" width="300" height="280" fill="#667eea" rx="10"/>
+                <rect x="110" y="90" width="280" height="260" fill="#764ba2" rx="8"/>
+                
+                <!-- Windows -->
+                <rect x="130" y="110" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                <rect x="220" y="110" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                <rect x="310" y="110" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                
+                <rect x="130" y="180" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                <rect x="220" y="180" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                <rect x="310" y="180" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                
+                <rect x="130" y="250" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                <rect x="220" y="250" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                <rect x="310" y="250" width="60" height="50" fill="#FFF" rx="5" opacity="0.9"/>
+                
+                <!-- Door -->
+                <rect x="210" y="290" width="80" height="70" fill="#FFF" rx="5"/>
+                <circle cx="270" cy="325" r="3" fill="#667eea"/>
+                
+                <!-- Roof -->
+                <polygon points="250,40 80,80 420,80" fill="#667eea"/>
+                
+                <!-- Decorative elements -->
+                <circle cx="430" cy="100" r="30" fill="#FFA500" opacity="0.8">
+                    <animate attributeName="cy" values="100;90;100" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Key icon -->
+                <g transform="translate(50, 200)">
+                    <circle cx="0" cy="0" r="15" fill="#FFA500"/>
+                    <rect x="0" y="-3" width="40" height="6" fill="#FFA500" rx="2"/>
+                    <rect x="30" y="-8" width="3" height="8" fill="#FFA500"/>
+                    <rect x="35" y="-8" width="3" height="8" fill="#FFA500"/>
+                    <animateTransform attributeName="transform" type="rotate" values="0 0 0;10 0 0;0 0 0" dur="2s" repeatCount="indefinite"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+    <div class="features-decoration">
+        <svg viewBox="0 0 100 100" class="feature-bg-graphic">
+            <circle cx="50" cy="50" r="40" fill="#667eea" opacity="0.05"/>
+            <circle cx="50" cy="50" r="30" fill="#764ba2" opacity="0.05"/>
+            <circle cx="50" cy="50" r="20" fill="#FFA500" opacity="0.05"/>
+        </svg>
+    </div>
+    <h2>Why Choose Mero Kotha?</h2>
+    <div class="features-container">
+        <div class="feature-box">
+            <div class="feature-icon">
+                <i class="fas fa-tag"></i>
+            </div>
+            <h3>Affordable Prices</h3>
+            <p>Competitive rates tailored to every budget without compromising quality</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Verified Listings</h3>
+            <p>All properties and owners are thoroughly verified for your safety</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">
+                <i class="fas fa-mouse"></i>
+            </div>
+            <h3>Easy Booking</h3>
+            <p>Secure and simple booking process completed in just a few clicks</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h3>24/7 Support</h3>
+            <p>Dedicated customer service team ready to assist anytime</p>
+        </div>
+    </div>
+</section>
+
+<!-- Room Preview -->
+<section class="rooms">
+    <h2>Popular Rooms Available in Butwal</h2>
+    <div class="rooms-container">
+        <div class="room-card">
+            <div class="room-image"><i class="fas fa-home"></i></div>
+            <h3>Single Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Siddharthanagar</p>
+            <p class="price">Rs. 5,000 <span>/ month</span></p>
+            <p class="description">Comfortable single room with basic amenities and shared bathroom</p>
+            <button class="view-btn" onclick="window.location.href='room.html'">View Details</button>
+        </div>
+        <div class="room-card">
+            <div class="room-image"><i class="fas fa-door-open"></i></div>
+            <h3>Double Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Main Bazaar</p>
+            <p class="price">Rs. 8,000 <span>/ month</span></p>
+            <p class="description">Spacious double room with modern furnishings and private bathroom</p>
+            <button class="view-btn" onclick="window.location.href='room.html'">View Details</button>
+        </div>
+        <div class="room-card">
+            <div class="room-image"><i class="fas fa-bed"></i></div>
+            <h3>Studio Apartment</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Nepalgunj Road</p>
+            <p class="price">Rs. 10,000 <span>/ month</span></p>
+            <p class="description">Modern studio with kitchenette, perfect for professionals</p>
+            <button class="view-btn" onclick="window.location.href='room.html'">View Details</button>
+        </div>
+        <div class="room-card">
+            <div class="room-image"><i class="fas fa-door-open"></i></div>
+            <h3>Deluxe Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Devinagar</p>
+            <p class="price">Rs. 12,000 <span>/ month</span></p>
+            <p class="description">Premium room with attached bathroom and desk space, perfect for students and working professionals</p>
+            <button class="view-btn" onclick="window.location.href='room.html'">View Details</button>
+        </div>
+        <div class="room-card">
+            <div class="room-image"><i class="fas fa-home"></i></div>
+            <h3>Family Room</h3>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Butwal, Chhinnmasta Road</p>
+            <p class="price">Rs. 15,000 <span>/ month</span></p>
+            <p class="description">Spacious family room perfect for small families with all amenities</p>
+            <button class="view-btn" onclick="window.location.href='room.html'">View Details</button>
+        </div>
+    </div>
+    <div class="view-all">
+        <button class="secondary-btn" onclick="window.location.href='room.html'">View All Rooms <i class="fas fa-arrow-right"></i></button>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-decoration">
+        <svg viewBox="0 0 200 200" class="cta-graphic-left">
+            <circle cx="100" cy="100" r="80" fill="#FFA500" opacity="0.2">
+                <animate attributeName="r" values="80;90;80" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <path d="M100,40 L120,80 L160,90 L130,120 L140,160 L100,140 L60,160 L70,120 L40,90 L80,80 Z" fill="#FFA500" opacity="0.3"/>
+        </svg>
+        <svg viewBox="0 0 200 200" class="cta-graphic-right">
+            <rect x="50" y="50" width="100" height="100" fill="#667eea" opacity="0.2" rx="10">
+                <animateTransform attributeName="transform" type="rotate" values="0 100 100;360 100 100" dur="10s" repeatCount="indefinite"/>
+            </rect>
+            <circle cx="100" cy="100" r="40" fill="#764ba2" opacity="0.3"/>
+        </svg>
+    </div>
+    <h2>Ready to Find Your Perfect Room?</h2>
+    <p>Join thousands of satisfied tenants who found their home with Mero Kotha</p>
+    <button class="cta-button" onclick="window.location.href='room.html'">Get Started Now</button>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Mero Kotha</h4>
+            <p>Your trusted partner in finding the perfect room across Nepal</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="room.html">Browse Rooms</a></li>
+                <li><a href="#features">How It Works</a></li>
+               
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: info@merokotha.com</p>
+           
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Mero Kotha. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

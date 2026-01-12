@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Mero Kotha</title>
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo-section">
+        <img src="merokotha.png" alt="Mero Kotha Logo" class="logo">
+        <h1>Mero Kotha</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="room.html">Rooms</a>
+        <a href="login.html">Login</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+</header>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2><i class="fas fa-envelope"></i> Get in Touch</h2>
+    <p class="section-subtitle">We'd love to hear from you. Send us a message anytime!</p>
+    
+    <div class="contact-container">
+        <!-- Contact Form -->
+        <div class="contact-form-box">
+            <h3>Send us a Message</h3>
+            <form onsubmit="return sendMessage()">
+                <input type="text" id="contact-name" placeholder="Your Full Name" required class="form-input">
+                <input type="email" id="contact-email" placeholder="Your Email Address" required class="form-input">
+                <input type="text" id="contact-subject" placeholder="Subject" required class="form-input">
+                <textarea id="contact-message" placeholder="Your Message" required class="form-input"></textarea>
+                <button type="submit" class="auth-button"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-box">
+            <h3>Contact Information</h3>
+            
+            <div class="info-block">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>Address</h4>
+                    <p>Butwal, Siddharthanagar<br>Rupandehi District, Nepal</p>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <h4>Phone</h4>
+                    <p><a href="tel:+97714123456" style="color: inherit; text-decoration: none;">+977-1-4123456</a></p>
+                    <p><a href="tel:+977980000000" style="color: inherit; text-decoration: none;">+977-9800000000</a></p>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:info@merokotha.com" style="color: inherit; text-decoration: none;">info@merokotha.com</a></p>
+                    <p><a href="mailto:support@merokotha.com" style="color: inherit; text-decoration: none;">support@merokotha.com</a></p>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h4>Business Hours</h4>
+                    <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                    <p>Saturday: 10:00 AM - 4:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <h4>Follow Us</h4>
+                <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Mero Kotha</h4>
+            <p>Your trusted partner in finding the perfect room across Nepal</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="room.html">Browse Rooms</a></li>
+                <li><a href="index.html">How It Works</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: info@merokotha.com</p>
+            <p>Phone: +977-1-4123456</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Mero Kotha. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    function sendMessage() {
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !email || !subject || !message) {
+            alert('Please fill in all fields');
+            return false;
+        }
+
+        if (!validateEmail(email)) {
+            alert('Please enter a valid email address');
+            return false;
+        }
+
+        alert('Thank you for your message! We will get back to you soon.');
+        
+        // Store message in localStorage for demo
+        const messages = JSON.parse(localStorage.getItem('messages')) || [];
+        messages.push({
+            name: name,
+            email: email,
+            subject: subject,
+            message: message,
+            date: new Date().toISOString()
+        });
+        localStorage.setItem('messages', JSON.stringify(messages));
+
+        // Clear form
+        document.getElementById('contact-name').value = '';
+        document.getElementById('contact-email').value = '';
+        document.getElementById('contact-subject').value = '';
+        document.getElementById('contact-message').value = '';
+
+        return false;
+    }
+
+    function validateEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+</script>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Mero Kotha</h4>
+            <p>Your trusted partner in finding the perfect room across Nepal</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="room.html">Browse Rooms</a></li>
+                <li><a href="index.html#features">How It Works</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: info@merokotha.com</p>
+            <p>Phone: +977-1-4123456</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Mero Kotha. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
